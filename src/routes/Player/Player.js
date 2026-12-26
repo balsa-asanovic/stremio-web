@@ -658,6 +658,7 @@ const Player = () => {
                 hardwareDecoding: settings.hardwareDecoding,
                 assSubtitlesStyling: settings.assSubtitlesStyling,
                 gpuVideoProcessing: settings.gpuVideoProcessing && platform.shell.capabilities.gpuVideoProcessing,
+                frameRateMatching: platform.shell.capabilities.frameRateMatching ? settings.frameRateMatchingStrategy !== 'Disabled' : undefined,
                 videoMode: settings.videoMode,
                 platform: platform.name,
                 streamingServerURL: streamingServer.baseUrl ?

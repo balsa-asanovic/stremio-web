@@ -24,7 +24,7 @@ type Auth = {
 type Settings = {
     audioLanguage: string,
     audioPassthrough: boolean,
-    autoFrameRateMatching: boolean,
+    frameRateMatchingStrategy: 'Disabled' | 'FrameRateOnly' | 'FrameRateAndResolution',
     bingeWatching: boolean,
     discordRpcEnabled: boolean,
     hardwareDecoding: boolean,

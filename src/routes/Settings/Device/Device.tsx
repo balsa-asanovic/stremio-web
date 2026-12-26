@@ -22,6 +22,7 @@ const Device = ({ profile }: Props) => {
         audioPassthroughToggle,
         hardwareDecodingToggle,
         gpuVideoProcessingToggle,
+        frameRateMatchingToggle,
         videoModeSelect,
         pauseOnMinimizeToggle,
         quitOnCloseToggle,
@@ -51,6 +52,12 @@ const Device = ({ profile }: Props) => {
                     shell.active && shell.capabilities.gpuVideoProcessing &&
                         <Row rowId={'gpu'} label={t('SETTINGS_GPU_VIDEO_PROCESSING')}>
                             <Toggle aria-label={t('SETTINGS_GPU_VIDEO_PROCESSING')} {...gpuVideoProcessingToggle} />
+                        </Row>
+                }
+                {
+                    shell.active && shell.capabilities.frameRateMatching &&
+                        <Row rowId={'frameRate'} label={t('STREMIO_TV_SETTINGS_FRAME_RATE_MATCHING_STRATEGY')}>
+                            <Toggle aria-label={t('STREMIO_TV_SETTINGS_FRAME_RATE_MATCHING_STRATEGY')} {...frameRateMatchingToggle} />
                         </Row>
                 }
                 {

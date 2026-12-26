@@ -74,6 +74,22 @@ const useDeviceOptions = (profile: Profile) => {
         }
     }), [profile.settings]);
 
+    const frameRateMatchingToggle = useMemo(() => ({
+        checked: profile.settings.frameRateMatchingStrategy !== 'Disabled',
+        onClick: () => {
+            core.transport.dispatch({
+                action: 'Ctx',
+                args: {
+                    action: 'UpdateSettings',
+                    args: {
+                        ...profile.settings,
+                        frameRateMatchingStrategy: profile.settings.frameRateMatchingStrategy === 'Disabled' ? 'FrameRateOnly' : 'Disabled'
+                    }
+                }
+            });
+        }
+    }), [profile.settings]);
+
     const videoModeSelect = useMemo(() => ({
         options: [
             {
@@ -159,6 +175,7 @@ const useDeviceOptions = (profile: Profile) => {
         audioPassthroughToggle,
         hardwareDecodingToggle,
         gpuVideoProcessingToggle,
+        frameRateMatchingToggle,
         videoModeSelect,
         pauseOnMinimizeToggle,
         quitOnCloseToggle,

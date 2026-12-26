@@ -59,6 +59,7 @@ const useShell = (): Shell => {
     });
     const [capabilities, setCapabilities] = useState<ShellCapabilities>({
         gpuVideoProcessing: false,
+        frameRateMatching: false,
         nativeAssSubtitles: false,
         cacheDirectoryPicker: false,
         nativeInterfaceScale: false,
@@ -121,6 +122,7 @@ const useShell = (): Shell => {
                     }));
                     setCapabilities({
                         gpuVideoProcessing: shellProperties.gpuVideoProcessing === 'true',
+                        frameRateMatching: shellProperties.frameRateMatching === 'true',
                         nativeAssSubtitles: shellProperties.nativeAssSubtitles === 'true',
                         cacheDirectoryPicker: shellProperties.cacheDirectoryPicker === 'true',
                         nativeInterfaceScale: shellProperties.nativeInterfaceScale === 'true',
